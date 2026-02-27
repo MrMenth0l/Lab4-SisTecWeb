@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>disci-app | Laboratorio 4</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div class="fondo-decorativo" aria-hidden="true"></div>
+
+    <main class="contenedor">
+      <header class="hero">
+        <p class="hero-etiqueta">Gamification + hábitos</p>
+        <h1>disci-app</h1>
+        <p class="hero-descripcion">
+          Convierte hábitos diarios en misiones y acumula XP para subir de
+          categoría.
+        </p>
+      </header>
+
+      <section class="panel panel-resumen" aria-labelledby="titulo-resumen">
+        <h2 id="titulo-resumen">Progreso global</h2>
+        <div class="resumen-grid">
+          <article class="resumen-item">
+            <p class="resumen-label">XP global</p>
+            <p class="resumen-valor" id="xp-global">0</p>
+          </article>
+          <article class="resumen-item">
+            <p class="resumen-label">Categoría actual</p>
+            <p class="resumen-valor" id="categoria-global">Aprendiz</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="layout-principal">
+        <section class="panel" aria-labelledby="titulo-formulario">
+          <h2 id="titulo-formulario">Crear misión</h2>
+
+          <form id="form-mision" class="formulario" novalidate>
+            <label for="nombre">Nombre</label>
+            <input
+              id="nombre"
+              name="nombre"
+              type="text"
+              maxlength="60"
+              required
+              placeholder="Ejemplo: Leer 20 minutos"
+            />
+
+            <label for="descripcion">Descripción</label>
+            <textarea
+              id="descripcion"
+              name="descripcion"
+              rows="4"
+              maxlength="180"
+              required
+              placeholder="Describe la misión de forma clara y medible"
+            ></textarea>
+
+            <label for="dificultad">Dificultad</label>
+            <select id="dificultad" name="dificultad" required>
+              <option value="facil">Fácil (10 XP)</option>
+              <option value="normal">Normal (25 XP)</option>
+              <option value="dificil">Difícil (50 XP)</option>
+            </select>
+
+            <button type="submit" class="boton boton-primario">
+              Crear misión
+            </button>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="titulo-lista">
+          <h2 id="titulo-lista">Misiones</h2>
+          <p id="lista-vacia" class="lista-vacia">
+            Todavía no hay misiones. Crea tu primera misión para empezar.
+          </p>
+          <ul id="lista-misiones" class="lista-misiones" aria-live="polite"></ul>
+        </section>
+      </section>
+    </main>
+
+    <script src="./js/app.js" defer></script>
+  </body>
+</html>

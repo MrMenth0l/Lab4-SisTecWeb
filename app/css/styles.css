@@ -1,0 +1,259 @@
+:root {
+  --fondo-1: #0f172a;
+  --fondo-2: #1e293b;
+  --panel: #f8fafc;
+  --texto: #0f172a;
+  --texto-secundario: #334155;
+  --acento: #f97316;
+  --acento-oscuro: #c2410c;
+  --succesful: #166534;
+  --pendiente: #92400e;
+  --borde: #cbd5e1;
+  --sombra: 0 16px 35px rgba(15, 23, 42, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--texto);
+  background: linear-gradient(125deg, var(--fondo-1), var(--fondo-2));
+  position: relative;
+}
+
+.fondo-decorativo {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(249, 115, 22, 0.28) 0, transparent 30%),
+    radial-gradient(circle at 80% 15%, rgba(251, 191, 36, 0.16) 0, transparent 30%),
+    radial-gradient(circle at 40% 85%, rgba(56, 189, 248, 0.14) 0, transparent 28%);
+}
+
+.contenedor {
+  width: min(1050px, 92%);
+  margin: 0 auto;
+  padding: 2.2rem 0 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  color: #e2e8f0;
+  margin-bottom: 1.2rem;
+}
+
+.hero-etiqueta {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.78rem;
+  color: #fdba74;
+}
+
+.hero h1 {
+  margin: 0.4rem 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1;
+}
+
+.hero-descripcion {
+  margin: 0;
+  max-width: 62ch;
+  color: #cbd5e1;
+}
+
+.panel {
+  background: var(--panel);
+  border: 2px solid var(--borde);
+  border-radius: 18px;
+  padding: 1.2rem;
+  box-shadow: var(--sombra);
+}
+
+.panel h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.panel-resumen {
+  margin-bottom: 1rem;
+}
+
+.resumen-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.resumen-item {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 0.85rem;
+}
+
+.resumen-label {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 0.92rem;
+}
+
+.resumen-valor {
+  margin: 0.2rem 0 0;
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+
+.layout-principal {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 1rem;
+}
+
+.formulario {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.formulario label {
+  font-weight: 700;
+}
+
+.formulario input,
+.formulario textarea,
+.formulario select {
+  width: 100%;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 0.68rem 0.75rem;
+  font: inherit;
+  color: var(--texto);
+  background: #ffffff;
+}
+
+.formulario textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.formulario input:focus,
+.formulario textarea:focus,
+.formulario select:focus {
+  outline: 2px solid #fdba74;
+  border-color: #fdba74;
+}
+
+.boton {
+  border: 0;
+  border-radius: 11px;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.boton-primario {
+  background: linear-gradient(120deg, var(--acento), var(--acento-oscuro));
+  color: #fff;
+}
+
+.boton-primario:hover {
+  filter: brightness(1.05);
+}
+
+.lista-vacia {
+  margin: 0;
+  color: var(--texto-secundario);
+}
+
+.lista-misiones {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.mision-card {
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 0.9rem;
+  background: #fff;
+}
+
+.mision-cabecera {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: baseline;
+  margin-bottom: 0.4rem;
+}
+
+.mision-titulo {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.mision-descripcion {
+  margin: 0 0 0.7rem;
+  color: var(--texto-secundario);
+}
+
+.mision-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.7rem;
+}
+
+.pildora {
+  border-radius: 999px;
+  border: 1px solid var(--borde);
+  padding: 0.24rem 0.62rem;
+  font-size: 0.86rem;
+  background: #f8fafc;
+}
+
+.pildora-estado-pendiente {
+  border-color: #fdba74;
+  color: var(--pendiente);
+  background: #fff7ed;
+}
+
+.pildora-estado-succesful {
+  border-color: #86efac;
+  color: var(--succesful);
+  background: #f0fdf4;
+}
+
+.boton-secundario {
+  border: 1px solid var(--acento-oscuro);
+  background: #fff;
+  color: var(--acento-oscuro);
+}
+
+.boton-secundario:hover:not(:disabled) {
+  background: #fff7ed;
+}
+
+.boton-secundario:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 900px) {
+  .layout-principal {
+    grid-template-columns: 1fr;
+  }
+
+  .resumen-grid {
+    grid-template-columns: 1fr;
+  }
+}

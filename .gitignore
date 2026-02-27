@@ -1,0 +1,13 @@
+# Sistema operativo
+.DS_Store
+
+# Archivos de editor
+.vscode/
+.idea/
+
+# Logs temporales
+*.log
+
+# Cachés de Python
+__pycache__/
+*.pyc
